@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>FraudShield AI</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🛡️ FraudShield AI</h1>
+
+<p>Credit Card Fraud Detection</p>
+
+<form action="/predict" method="post">
+
+<input
+type="text"
+name="features"
+placeholder="Enter 30 values separated by commas"
+required
+>
+
+<button type="submit">
+
+Analyze Transaction
+
+</button>
+
+</form>
+
+{% if prediction_text %}
+
+<div class="result">
+
+{{ prediction_text }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
